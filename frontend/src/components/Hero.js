@@ -1,17 +1,39 @@
 import React, { useState, useEffect } from 'react';
 import { Download, Mail, Linkedin, Github, Code } from 'lucide-react';
-import { personalInfo } from '../data/mockData';
+import { personalInfoAPI, handleAPIError } from '../services/api';
 
 const Hero = () => {
   const [displayText, setDisplayText] = useState('');
   const [isTyping, setIsTyping] = useState(true);
-  const fullName = personalInfo.name;
+  const [personalInfo, setPersonalInfo] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
+    const fetchPersonalInfo = async () => {
+      try {
+        const data = await personalInfoAPI.get();
+        setPersonalInfo(data);
+        setError(null);
+      } catch (err) {
+        const errorInfo = handleAPIError(err);
+        setError(errorInfo.message);
+        console.error('Failed to fetch personal info:', err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchPersonalInfo();
+  }, []);
+
+  useEffect(() => {
+    if (!personalInfo?.name) return;
+    
     let index = 0;
     const typeText = () => {
-      if (index < fullName.length) {
-        setDisplayText(fullName.slice(0, index + 1));
+      if (index < personalInfo.name.length) {
+        setDisplayText(personalInfo.name.slice(0, index + 1));
         index++;
         setTimeout(typeText, 100);
       } else {
@@ -21,15 +43,41 @@ const Hero = () => {
     
     const timer = setTimeout(typeText, 500);
     return () => clearTimeout(timer);
-  }, [fullName]);
+  }, [personalInfo?.name]);
 
   const handleGetInTouch = () => {
-    window.location.href = `mailto:${personalInfo.email}?subject=I want to connect`;
+    if (personalInfo?.email) {
+      window.location.href = `mailto:${personalInfo.email}?subject=I want to connect`;
+    }
   };
 
   const handleDownloadResume = () => {
-    window.open(personalInfo.resume, '_blank');
+    if (personalInfo?.resume) {
+      window.open(personalInfo.resume, '_blank');
+    }
   };
+
+  if (loading) {
+    return (
+      <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden bg-white dark:bg-black">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-blue-600 dark:border-blue-400 mx-auto mb-4"></div>
+          <p className="text-gray-600 dark:text-gray-300">Loading...</p>
+        </div>
+      </section>
+    );
+  }
+
+  if (error) {
+    return (
+      <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden bg-white dark:bg-black">
+        <div className="text-center">
+          <p className="text-red-600 dark:text-red-400 mb-4">Failed to load personal information</p>
+          <p className="text-gray-600 dark:text-gray-300">{error}</p>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden bg-white dark:bg-black">
@@ -47,7 +95,7 @@ const Hero = () => {
             <div className="relative group">
               <img
                 src={personalInfo.headshot}
-                alt="Amaan Ahmed"
+                alt={personalInfo.name}
                 className="w-48 h-48 rounded-full object-cover mx-auto shadow-2xl transition-transform duration-300 group-hover:scale-105"
               />
               <div className="absolute inset-0 rounded-full bg-gradient-to-t from-blue-600/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
