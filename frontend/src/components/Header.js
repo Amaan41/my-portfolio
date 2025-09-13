@@ -13,7 +13,6 @@ const Header = () => {
     { id: 'experience', label: 'Work Experience' },
     { id: 'projects', label: 'Projects' },
     { id: 'skills', label: 'Technical Skills' },
-    { id: 'languages', label: 'Languages' },
     { id: 'resume', label: 'Resume' },
     { id: 'contact', label: 'Contact Me' }
   ];
