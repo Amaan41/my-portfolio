@@ -122,20 +122,20 @@ const Skills = () => {
         }`}>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             <div className="text-center">
-              <div className="text-3xl font-light text-blue-600 dark:text-blue-400 mb-2">5+</div>
-              <div className="text-sm text-gray-600 dark:text-gray-400">Years Experience</div>
+              <div className="text-3xl font-light text-blue-600 dark:text-blue-400 mb-2">2+</div>
+              <div className="text-sm text-gray-600 dark:text-gray-400">Years Learning</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-light text-green-600 dark:text-green-400 mb-2">20+</div>
+              <div className="text-3xl font-light text-green-600 dark:text-green-400 mb-2">15+</div>
               <div className="text-sm text-gray-600 dark:text-gray-400">Technologies</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-light text-purple-600 dark:text-purple-400 mb-2">50+</div>
+              <div className="text-3xl font-light text-purple-600 dark:text-purple-400 mb-2">6+</div>
               <div className="text-sm text-gray-600 dark:text-gray-400">Projects Completed</div>
             </div>
             <div className="text-center">
               <div className="text-3xl font-light text-orange-600 dark:text-orange-400 mb-2">100%</div>
-              <div className="text-sm text-gray-600 dark:text-gray-400">Client Satisfaction</div>
+              <div className="text-sm text-gray-600 dark:text-gray-400">Commitment</div>
             </div>
           </div>
         </div>
