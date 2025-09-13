@@ -34,15 +34,15 @@ const Resume = () => {
   const resumeHighlights = [
     {
       title: "Professional Experience",
-      description: "3+ years in AI automation, blockchain development, and content creation"
+      description: "Recent experience in AI automation, blockchain development, and 5+ years of content creation"
     },
     {
       title: "Technical Expertise",
-      description: "Advanced skills in n8n, Python, JavaScript, React, and distributed systems"
+      description: "Growing skills in n8n, Python, JavaScript, React, and distributed systems"
     },
     {
-      title: "Project Portfolio",
-      description: "50+ automation workflows, full-stack applications, and blockchain solutions"
+      title: "Project Portfolio", 
+      description: "6+ full-stack applications, automation workflows, and blockchain solutions"
     },
     {
       title: "Education & Certifications",
