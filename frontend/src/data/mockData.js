@@ -19,9 +19,9 @@ export const personalInfo = {
 export const about = {
   bio: "Passionate AI Automation Engineer and Full Stack Developer with expertise in building intelligent workflows and scalable web applications. I specialize in creating seamless automation solutions using cutting-edge technologies like n8n, while also developing robust full-stack applications. My experience spans from blockchain development during my Hyperledger internship to managing successful social media content creation.",
   highlights: [
-    { number: "50+", label: "Automation Workflows Created" },
-    { number: "15+", label: "Full Stack Projects" },
-    { number: "100K+", label: "Social Media Reach" }
+    { number: "6+", label: "Full Stack Projects" },
+    { number: "100K+", label: "Social Media Reach" },
+    { number: "2+", label: "Years Content Creation" }
   ]
 };
 
