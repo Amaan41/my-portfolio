@@ -78,7 +78,7 @@ export const projects = [
     title: "Social Media Insights",
     description: "A MySQL-based database project providing content creators with comprehensive audience insights and detailed follower demographics analysis.",
     technologies: ["MySQL", "Python", "Data Analysis", "Dashboard"],
-    github: "https://github.com/Amaan41/social-media-insights",
+    github: "https://github.com/AnkitArjunag/DBMS",
     featured: false
   },
   {
@@ -86,7 +86,7 @@ export const projects = [
     title: "Distributed Systems Cluster Simulator",
     description: "Flask-based cluster management system featuring heartbeat monitoring, intelligent pod scheduling, and real-time web interface for node management.",
     technologies: ["Flask", "Python", "Distributed Systems", "WebSockets"],
-    github: "https://github.com/Amaan41/cluster-simulator",
+    github: "https://github.com/AnkitArjunag/Distributed-Cluster-System-Framework",
     featured: false
   },
   {
@@ -94,7 +94,7 @@ export const projects = [
     title: "Decentralized Real Estate",
     description: "Web 3.0 approach to property ownership management and fractional investment using blockchain technology and smart contracts.",
     technologies: ["Blockchain", "Smart Contracts", "Web3", "React"],
-    github: "https://github.com/Amaan41/decentralized-real-estate",
+    github: "https://github.com/Amaan41/PropertyTokenization",
     featured: false
   },
   {
@@ -102,7 +102,7 @@ export const projects = [
     title: "Bug Management System",
     description: "Full-stack web application for reporting, assigning, and managing bugs with comprehensive workflow management built using Spring Boot.",
     technologies: ["Spring Boot", "Java", "MySQL", "React"],
-    github: "https://github.com/Amaan41/bug-management",
+    github: "https://github.com/Amaan41/BugTracker",
     featured: false
   },
   {
@@ -110,7 +110,7 @@ export const projects = [
     title: "Spotify Trends Analysis",
     description: "Real-time music trends analysis system using Kafka-Spark for live streaming and batch processing of user listening patterns.",
     technologies: ["Kafka", "Apache Spark", "Python", "Real-time Analytics"],
-    github: "https://github.com/Amaan41/spotify-trends",
+    github: "https://github.com/Amaan41/music_trends",
     featured: false
   }
 ];
