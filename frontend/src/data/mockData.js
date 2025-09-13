@@ -43,11 +43,11 @@ export const workExperience = [
     title: "Hyperledger Intern",
     company: "Hyperledger Foundation",
     period: "June - July 2025",
-    description: "Contributed to blockchain development projects, focusing on decentralized applications and smart contract development.",
+    description: "Worked on a batch accelerator for Hyperledger Fabric, significantly reducing transaction latency by batch-endorsing transactions with identical chaincode.",
     achievements: [
-      "Developed smart contracts for property management systems",
-      "Contributed to open-source blockchain projects",
-      "Gained expertise in Web 3.0 and decentralized technologies"
+      "Developed batch accelerator reducing transaction latency significantly",
+      "Implemented batch-endorsing for transactions with identical chaincode",
+      "Gained expertise in Hyperledger Fabric and blockchain optimization"
     ]
   },
   {
