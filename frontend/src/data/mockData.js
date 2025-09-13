@@ -30,19 +30,19 @@ export const workExperience = [
     id: 1,
     title: "Freelance AI Automation Engineer",
     company: "Self-Employed",
-    period: "2023 - Present",
-    description: "Specialized in creating intelligent automation workflows using n8n, API integrations, and custom solutions for clients across various industries.",
+    period: "July 2025 - Present",
+    description: "Specializing in creating intelligent automation workflows using n8n, API integrations, and custom solutions for clients across various industries.",
     achievements: [
-      "Built 50+ automation workflows saving clients 100+ hours weekly",
-      "Integrated complex API systems for seamless data flow",
-      "Delivered custom automation solutions with 99% uptime"
+      "Currently developing automation workflows for improved business efficiency",
+      "Working on complex API integrations for seamless data flow",
+      "Focusing on custom automation solutions with high reliability"
     ]
   },
   {
     id: 2,
     title: "Hyperledger Intern",
     company: "Hyperledger Foundation",
-    period: "2022 - 2023",
+    period: "June - July 2025",
     description: "Contributed to blockchain development projects, focusing on decentralized applications and smart contract development.",
     achievements: [
       "Developed smart contracts for property management systems",
@@ -54,7 +54,7 @@ export const workExperience = [
     id: 3,
     title: "Content Creator",
     company: "Social Media",
-    period: "2021 - Present",
+    period: "2020 - Present",
     description: "Managing and growing Instagram pages focused on cricket and career guidance, building engaged communities.",
     achievements: [
       "Grew Instagram pages to 100K+ combined followers",
