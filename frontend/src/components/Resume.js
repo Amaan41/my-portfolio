@@ -153,10 +153,10 @@ const Resume = () => {
               Professional Summary
             </h3>
             <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed max-w-4xl mx-auto">
-              Innovative AI Automation Engineer and Full Stack Developer with a proven track record of 
-              creating intelligent solutions that drive business efficiency. Combines deep technical 
-              expertise with creative problem-solving to deliver scalable automation workflows, 
-              robust web applications, and cutting-edge blockchain solutions. Passionate about 
+              Emerging AI Automation Engineer and Full Stack Developer with a growing expertise in 
+              creating intelligent solutions that drive business efficiency. Combines technical 
+              skills with creative problem-solving to deliver automation workflows, 
+              robust web applications, and innovative blockchain solutions. Passionate about 
               leveraging emerging technologies to solve complex challenges and create meaningful impact.
             </p>
           </div>
