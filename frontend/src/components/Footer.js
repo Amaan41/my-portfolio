@@ -89,7 +89,7 @@ const Footer = () => {
                   className="flex items-center text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                 >
                   <Instagram className="w-4 h-4 mr-2" />
-                  The CSK Story
+                  thecskstory
                 </a>
               </li>
               <li>
@@ -100,7 +100,7 @@ const Footer = () => {
                   className="flex items-center text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                 >
                   <Instagram className="w-4 h-4 mr-2" />
-                  Test Cricket Saga
+                  testcricketsaga
                 </a>
               </li>
             </ul>
@@ -111,9 +111,7 @@ const Footer = () => {
         <div className="border-t border-gray-200 dark:border-gray-800 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center">
             <div className="flex items-center text-gray-600 dark:text-gray-300 mb-4 md:mb-0">
-              <span>Made with</span>
-              <Heart className="w-4 h-4 text-red-500 mx-2 fill-current" />
-              <span>by Amaan Ahmed</span>
+              <span>Made by Amaan Ahmed</span>
               <span className="mx-2">•</span>
               <span>© {currentYear}</span>
             </div>

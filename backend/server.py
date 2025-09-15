@@ -201,6 +201,32 @@ async def root():
 # Include the router in the main app
 app.include_router(api_router)
 
+# === ADD THE NEW IMPORTS AND FUNCTION HERE ===
+
+from starlette.responses import FileResponse
+from pathlib import Path
+
+# Serve static frontend files
+@app.get("/{full_path:path}")
+async def serve_frontend(full_path: str):
+    """Serve the React frontend application"""
+    # Define the path to the built frontend files
+    dist_dir = Path("static")
+    file_path = dist_dir / full_path
+
+    # If the requested path is a directory or the root, serve index.html
+    if not full_path or full_path.endswith('/'):
+        file_path = dist_dir / "index.html"
+    
+    # If the file exists, return it
+    if file_path.exists():
+        return FileResponse(file_path)
+    
+    # If the file doesn't exist, fall back to index.html (for client-side routing)
+    return FileResponse(dist_dir / "index.html")
+
+# === END OF NEW CODE ===
+
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
@@ -208,6 +234,7 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
 
 # Configure logging
 logging.basicConfig(

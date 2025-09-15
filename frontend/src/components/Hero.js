@@ -1,34 +1,40 @@
 import React, { useState, useEffect } from 'react';
 import { Download, Mail, Linkedin, Github, Code } from 'lucide-react';
-import { personalInfoAPI, handleAPIError } from '../services/api';
+// Remove personalInfoAPI import if you're not using it elsewhere in this file
+// import { personalInfoAPI, handleAPIError } from '../services/api'; 
 
 const Hero = () => {
+  // --- HARDCODED PERSONAL INFORMATION ---
+  // Define this outside the component if it's truly static, or inside if it needs component scope
+  const initialPersonalInfo = {
+    name: "Amaan Ahmed", // Your name
+    title: "AI Automation Engineer & Full Stack Developer", // Your title/tagline
+    headshot: "/assets/Potrait.png", // Path to your local headshot image in public/images
+    resume: "/assets/Resume.pdf", // Path to your local resume in public/documents
+    email: "amaanahmed.4104@gmail.com", // Your contact email
+    social: {
+      linkedin: "https://www.linkedin.com/in/amaan-ahmed-578560293/", // Your LinkedIn URL
+      github: "https://github.com/Amaan41", // Your GitHub URL
+      leetcode: "https://leetcode.com/u/Amaan41", // Your LeetCode URL (or other relevant platform)
+    }
+  };
+  // --- END HARDCODED PERSONAL INFORMATION ---
+
   const [displayText, setDisplayText] = useState('');
   const [isTyping, setIsTyping] = useState(true);
-  const [personalInfo, setPersonalInfo] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  
+  // Initialize personalInfo state directly with the hardcoded data
+  const [personalInfo, setPersonalInfo] = useState(initialPersonalInfo); 
+  
+  // No longer need loading and error states for this component since data is local
+  // const [loading, setLoading] = useState(false); 
+  // const [error, setError] = useState(null); 
 
+
+  // This useEffect is only for the typing animation, which depends on personalInfo.name
+  // and will now work correctly from the start.
   useEffect(() => {
-    const fetchPersonalInfo = async () => {
-      try {
-        const data = await personalInfoAPI.get();
-        setPersonalInfo(data);
-        setError(null);
-      } catch (err) {
-        const errorInfo = handleAPIError(err);
-        setError(errorInfo.message);
-        console.error('Failed to fetch personal info:', err);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchPersonalInfo();
-  }, []);
-
-  useEffect(() => {
-    if (!personalInfo?.name) return;
+    if (!personalInfo?.name) return; // This check now passes immediately
     
     let index = 0;
     const typeText = () => {
@@ -43,7 +49,8 @@ const Hero = () => {
     
     const timer = setTimeout(typeText, 500);
     return () => clearTimeout(timer);
-  }, [personalInfo?.name]);
+  }, [personalInfo?.name]); // Dependency is always present now
+
 
   const handleGetInTouch = () => {
     if (personalInfo?.email) {
@@ -57,27 +64,29 @@ const Hero = () => {
     }
   };
 
-  if (loading) {
-    return (
-      <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden bg-white dark:bg-black">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-blue-600 dark:border-blue-400 mx-auto mb-4"></div>
-          <p className="text-gray-600 dark:text-gray-300">Loading...</p>
-        </div>
-      </section>
-    );
-  }
+  // --- REMOVE these conditional blocks entirely since loading/error are no longer dynamic for Hero ---
+  // if (loading) {
+  //   return (
+  //     <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden bg-white dark:bg-black">
+  //       <div className="text-center">
+  //         <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-blue-600 dark:border-blue-400 mx-auto mb-4"></div>
+  //         <p className="text-gray-600 dark:text-gray-300">Loading...</p>
+  //       </div>
+  //     </section>
+  //   );
+  // }
 
-  if (error) {
-    return (
-      <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden bg-white dark:bg-black">
-        <div className="text-center">
-          <p className="text-red-600 dark:text-red-400 mb-4">Failed to load personal information</p>
-          <p className="text-gray-600 dark:text-gray-300">{error}</p>
-        </div>
-      </section>
-    );
-  }
+  // if (error) {
+  //   return (
+  //     <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden bg-white dark:bg-black">
+  //       <div className="text-center">
+  //         <p className="text-red-600 dark:text-red-400 mb-4">Failed to load personal information</p>
+  //         <p className="text-gray-600 dark:text-gray-300">{error}</p>
+  //       </div>
+  //     </section>
+  //   );
+  // }
+  // --- END REMOVAL ---
 
   return (
     <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden bg-white dark:bg-black">

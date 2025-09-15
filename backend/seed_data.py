@@ -18,8 +18,8 @@ async def seed_database():
         name="Amaan Ahmed",
         title="AI Automation Engineer & Full Stack Developer",
         email="amaanahmed.4104@gmail.com",
-        headshot="https://customer-assets.emergentagent.com/job_portfolio-amaan/artifacts/1ps0xf4o_Potrait.png",
-        resume="https://customer-assets.emergentagent.com/job_portfolio-amaan/artifacts/fvyoz37z_Amaan_Ahmed_resume%20%286%29.pdf",
+        headshot="/assets/Potrait.png",
+        resume="/assets/Resume.pdf",
         social=SocialLinks(
             linkedin="https://www.linkedin.com/in/amaan-ahmed-578560293/",
             github="https://github.com/Amaan41",
@@ -133,11 +133,11 @@ async def seed_database():
     # Skills
     skills = Skills(
         programming=[
-            Skill(name="Python", level=90),
-            Skill(name="JavaScript", level=85),
-            Skill(name="Java", level=80),
-            Skill(name="TypeScript", level=75),
-            Skill(name="SQL", level=85)
+            Skill(name="Python", level=95),
+            Skill(name="C", level=85),
+            Skill(name="JavaScript", level=80),
+            Skill(name="Java", level=95),
+            Skill(name="SQL", level=90)
         ],
         frameworks=[
             Skill(name="React", level=85),
@@ -147,11 +147,11 @@ async def seed_database():
             Skill(name="Express.js", level=75)
         ],
         tools=[
-            Skill(name="n8n", level=95),
-            Skill(name="Docker", level=80),
+            Skill(name="n8n", level=90),
+            Skill(name="Docker", level=90),
             Skill(name="Git", level=90),
-            Skill(name="Apache Kafka", level=75),
-            Skill(name="Apache Spark", level=70)
+            Skill(name="Apache Kafka", level=90),
+            Skill(name="Apache Spark", level=90)
         ],
         databases=[
             Skill(name="MySQL", level=85),
@@ -173,8 +173,8 @@ async def seed_database():
         bio="Passionate AI Automation Engineer and Full Stack Developer with expertise in building intelligent workflows and scalable web applications. I specialize in creating seamless automation solutions using cutting-edge technologies like n8n, while also developing robust full-stack applications. My experience spans from blockchain development during my Hyperledger internship to managing successful social media content creation.",
         highlights=[
             Highlight(number="6+", label="Full Stack Projects"),
-            Highlight(number="100K+", label="Social Media Reach"),
-            Highlight(number="2+", label="Years Content Creation")
+            Highlight(number="6M+", label="Social Media Reach"),
+            Highlight(number="5+", label="Years Content Creation")
         ]
     )
     await about_collection.insert_one(about.dict())
